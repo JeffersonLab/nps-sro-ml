@@ -1,0 +1,94 @@
+{   
+    "name": "vtp_hit_gnn_oc",
+    "description": "A sample config for Cluster reconstruction using Object Condensation. ",
+    "save_dir": "./saved",
+    "n_gpu": 1,
+
+    "arch": {
+        "module" : "models.hit_gnn_oc",
+        "type": "HitGnnOcModel",
+        "args": {
+            
+            "d_model" : 32,
+
+            "n_gravnet_layers" : 2,
+            "gravnet_space_dimensions" : 4,
+            "gravnet_propagate_dimensions" : 22,
+            "gravnet_k" : 8,
+            "gravnet_scale" : 5.0,
+
+            "oc_mlp_pos_nlayers" : 2,
+            "oc_mlp_pos_hidden" : 64,
+            "oc_mlp_dropout" : 0.1,
+            "oc_mlp_beta_nlayers" : 2,
+            "oc_mlp_beta_hidden" : 64,
+            "oc_mlp_pos_out" : 2,
+
+            "out_nlayers" : 2,
+            "out_hidden" : 64
+
+
+        }
+    },
+
+
+    "data_loader": {
+        "module": "datasets.nps",
+        "type": "NPSDataLoader",
+        "args":{
+            "data_dir": "/data_dir",
+            "source": "npy",
+            "feature_mode" : "hit",
+            "max_files": 50000,
+            "batch_size": 8,
+            "shuffle": false,
+            "validation_split": 0.2,
+            "num_workers": 1,
+            "use_torch_loader" : true
+        }
+    },
+    
+    "optimizer": {
+        "module": "torch.optim",
+        "type": "Adam",
+        "args":{
+            "lr": 0.002,
+            "weight_decay": 0,
+            "amsgrad": true
+        }
+    },
+
+    "lr_scheduler": {
+        "module": "torch.optim.lr_scheduler",
+        "type": "StepLR",
+        "args": {
+            "step_size": 50,
+            "gamma": 0.1
+        }
+    },
+
+    "trainer": {
+
+        "module": "training.vtp_hit_oc_trainer",
+        "type": "ObjectCondensationTrainer",
+
+        "epochs": 250,
+        "mnt_metric": "loss",
+        "mnt_mode": "min",
+        "save_period": 1,
+        "early_stop": 5,
+
+        "apply_downsample" : false,
+        "mask_scale": 0.0,
+        "q_min": 0.1,
+        "noise_idx": -1,
+        "margin": 1.0,
+        "attr_scale": 2.0,
+        "repul_scale": 1.0,
+        "coward_scale": 1.0,
+        "noise_scale": 0.0
+
+    },
+
+    "debug": false
+}
