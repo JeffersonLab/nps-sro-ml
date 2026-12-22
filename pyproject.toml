@@ -26,19 +26,19 @@ dependencies = [
 
 [project.optional-dependencies]
 torch-cpu = [
-    "torch==2.9.0",
+    "torch==2.13.0",
 ]
 torch-cu126 = [
-    "torch==2.9.0",
+    "torch==2.13.0",
 ]
 torch-cu128 = [
-    "torch==2.9.0",
+    "torch==2.13.0",
 ]
 torch-cu130 = [
-    "torch==2.9.0",
+    "torch==2.13.0",
 ]
 torch-2-11 = [
-    "torch==2.11.0",
+    "torch==2.13.0",
 ]
 
 [dependency-groups]
